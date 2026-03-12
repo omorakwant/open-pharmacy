@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Leaflet map container needs explicit height for SSR/client hydration */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+}
+
+/* User location: pulsing blue circle */
+.user-marker-pulse {
+  background: none !important;
+  border: none !important;
+}
+.user-marker-pulse__dot {
+  width: 20px;
+  height: 20px;
+  background: #2563eb;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.5);
+  animation: user-pulse 1.5s ease-in-out infinite;
+}
+@keyframes user-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+/* Pharmacy: green pin */
+.pharmacy-marker {
+  background: none !important;
+  border: none !important;
+}
+.pharmacy-marker__pin {
+  width: 24px;
+  height: 24px;
+  background: #16a34a;
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
